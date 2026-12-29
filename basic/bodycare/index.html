@@ -194,7 +194,9 @@ h2{font-size:clamp(25px,3vw,33px);letter-spacing:.08em}.about h2{font-size:clamp
 .gl{margin:18px 0 0;font-size:15px;line-height:1.8}.gl a{color:inherit;text-decoration:none;display:inline-block;padding:4px 2px 6px;border-bottom:1.5px solid var(--accent)}
 .last .gt{font-weight:700;line-height:1.8;margin:0 0 16px}
 [data-until][hidden]{display:none!important}
-@media(max-width:760px){.gift{border-radius:26px 60px 26px 60px}}
+.gift .gi{position:absolute;left:26px;top:26px;width:37%;height:calc(100% - 52px);object-fit:cover;object-position:56% 50%;border-radius:22px 90px 22px 90px}
+@media(min-width:761px){.gift{max-width:900px;padding-left:calc(37% + 54px);padding-right:36px}}
+@media(max-width:760px){.gift{border-radius:26px 60px 26px 60px;padding:14px 14px 34px}.gift .gi{position:static;display:block;width:100%;height:auto;aspect-ratio:5/4;object-position:50% 47%;border-radius:16px 48px 16px 48px;margin-bottom:22px}}
 
 /* 申込欄：写真と見出し、その下に受講料とボタンの白い枠 */
 .ap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,64px);align-items:center;max-width:940px;margin:0 auto 38px}.ap .blob{width:100%;aspect-ratio:4/3.1;margin:0}
@@ -329,7 +331,7 @@ body:has(.hold input:checked) :is(.deco img,.spot,.edge,.btn){animation-play-sta
 <section id="details" class="soft"><div class="deco"><img class="d2" src="wreath-beige.svg" alt=""></div><svg class="edge" viewBox="0 0 1280 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34Q280-14 640 22T1280 26V61H0z"/></svg><div class="in">
  <div class="hd"><p class="en" lang="en">Information</p><p class="kk">ご希望に合わせて個別に開催</p><h2>講座のご案内</h2><svg class="wv" viewBox="0 0 150 14" aria-hidden="true"><path d="M2 7q6-9 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0"/></svg></div>
  <p class="tail" style="margin:0 auto 32px">アロマテラピー未経験の方、精油を暮らしに取り入れたい方にご参加いただけます。</p>
- <div class="gift" id="gift" data-until="2027-01-18T00:00:00+09:00"><p class="en" lang="en">2nd Anniversary</p><p class="kk">BOTANICA 2周年記念</p><h3><i>お好きな精油を</i><i>1本プレゼント</i></h3><p class="gd">1月17日（日）まで</p>
+ <div class="gift" id="gift" data-until="2027-01-18T00:00:00+09:00"><img class="gi" src="gift-oil.webp" alt="手に持ったプラナロムの精油のびん" width="810" height="1012" loading="lazy"><p class="en" lang="en">2nd Anniversary</p><p class="kk">BOTANICA 2周年記念</p><h3><i>お好きな精油を</i><i>1本プレゼント</i></h3><p class="gd">1月17日（日）まで</p>
  <p class="gp">2027年1月17日（日）までにお申し込みの方に、<i>対象の精油から</i><i>お好きなものを</i><i>1本プレゼントします。</i><br><i>初回のレッスンのときに、</i><i>お選びいただきます。</i><br><i>1コースの</i><i>お申し込みにつき1本です。</i></p></div>
  <div class="info"><dl>
    <div><dt>講座名</dt><dd><i>NARD JAPAN</i><i>アロマベイシック</i><br>ボディケアコース</dd></div>

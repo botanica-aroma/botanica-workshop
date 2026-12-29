@@ -132,6 +132,9 @@ h1 span{white-space:nowrap}
 .body{--tint:#eaece2;--tone:#6c775c;--key:#b4bda5}
 .soft{background:#f7f6e3}.soft .edge{fill:#f7f6e3}.en{color:#5c3f2b}.ph::before,.bio h3{border-color:#c5ccb8}
 .main,.main .en{color:#5c3f2b}
+/* スマホで読んでいる間、画面の下についてくる申込ボタン。ほかの申込ボタンが見えている間は隠れる */
+.fix{display:none}
+@media(max-width:760px){.fix{display:block;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:22px 24px calc(14px + env(safe-area-inset-bottom));text-align:center;background:linear-gradient(rgba(255,254,251,0),rgba(255,254,251,.94) 42%);visibility:hidden;opacity:0;translate:0 24px;transition:opacity .4s,translate .4s,visibility 0s .4s;pointer-events:none}.fix.on{visibility:visible;opacity:1;translate:0 0;transition:opacity .4s,translate .4s;pointer-events:auto}.fix .btn{width:min(320px,100%);min-height:52px;padding:8px 24px;font-size:18px}.fix .btn:not([href]){font-size:15px}}
 .cta{text-align:center;margin:44px auto 0}.cta p{font:500 clamp(18px,2vw,21px)/1.8 "Shippori Mincho",serif;letter-spacing:.06em;margin-bottom:14px}.cta .btn{min-width:min(280px,100%)}.cta+.sns{margin-top:48px}
 .btn{font-size:19px;letter-spacing:.06em;color:#fff;text-shadow:0 0 5px rgba(150,72,62,.45)}.btn:not([href]){font-size:16px;color:var(--ink);text-shadow:none}
 .health .btn:not([href]),.body .btn:not([href]){box-shadow:inset 0 0 0 1.5px var(--key)}
@@ -400,6 +403,7 @@ body:has(.hold input:checked) :is(.deco img,.spot,.edge,.btn){animation-play-sta
 </div><svg class="edge b" viewBox="0 0 1280 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0-1H1280V26Q1000 74 640 34T0 36z"/></svg></section>
 <section class="aft other"><div class="in"><a class="bn xb" href="../bodycare/"><img src="hand-oil-wide.webp" alt="" loading="lazy"><span><span class="en" lang="en">Body care</span><b>ボディケアコース</b><u>詳細を見る →</u></span></a></div></section>
 </main>
+<div class="fix"><a class="btn" data-form="申し込む"></a></div>
 
 <footer><img src="logo.png" alt="BOTANICA">
 <p>アロマテラピーは医療行為や治療の代わりとなるものではありません。気になる症状がある場合は、適切な医療機関へご相談ください。</p>
@@ -426,6 +430,14 @@ body:has(.hold input:checked) :is(.deco img,.spot,.edge,.btn){animation-play-sta
   document.getElementById('note').hidden=!open;
  };
  draw();setInterval(draw,15000);
+ // 画面下の申込ボタン：最初のボタンを過ぎたら出し、ほかの申込ボタンが見えている間と、最後の申込欄から先では隠す
+ const fix=document.querySelector('.fix'), last=document.getElementById('apply');
+ if(fix&&last){
+  const btns=[...document.querySelectorAll('main [data-form]')];let w=0;
+  const see=()=>{w=0;const h=innerHeight, on=btns[0].getBoundingClientRect().bottom<0&&last.getBoundingClientRect().top>h*.8&&!btns.some(b=>{const r=b.getBoundingClientRect();return r.bottom>0&&r.top<h-20});fix.classList.toggle('on',on)};
+  const ask=()=>{if(!w)w=requestAnimationFrame(see)};
+  addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);see();
+ }
 }
 </script>
 <script data-own>

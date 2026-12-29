@@ -142,10 +142,27 @@ gtag('js',new Date());gtag('config','G-BZD931Y3FC');
 document.addEventListener('click',e=>{
  const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
  const c=location.pathname.includes('/bodycare')?'bodycare':location.pathname.includes('/healthcare')?'healthcare':'top';
- if(a.host==='forms.gle')gtag('event','apply_'+c,{place:a.closest('.fix')?'fixed':a.closest('.hero')?'first':(a.closest('section')||{}).id||'beginner'});
+ if(a.host==='forms.gle')gtag('event','apply_'+c,{place:a.closest('.fix')?'fixed':a.closest('.hero')?'first':(a.closest('section')||{}).id||'beginner'}),window.fbq&&fbq('track','Lead',{content_name:c});
  else if(a.host==='page.line.me'||a.host==='lin.ee')gtag('event','line_'+c);
 });
 </script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1455364206704444');
+fbq('track', 'PageView');
+</script>
+<noscript><img loading="lazy" decoding="async" height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1455364206704444&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head><body>
 <main>
 <section class="hero">

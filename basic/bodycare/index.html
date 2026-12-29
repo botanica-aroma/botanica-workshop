@@ -221,6 +221,15 @@ body:has(.hold input:checked) :is(.deco img,.spot,.edge,.btn){animation-play-sta
 /* 申込ボタン：受付中だけ、輪がふわっとひろがって消える */
 @keyframes scent{0%{scale:1;box-shadow:0 0 0 0 rgba(217,138,127,.55),0 16px 28px -18px #d98a7f}22%{scale:1.03}60%,100%{scale:1;box-shadow:0 0 0 18px rgba(217,138,127,0),0 16px 28px -18px #d98a7f}}
 @keyframes glow{to{--ga:360deg}}
+/* もう1つのコースへの行き来：上のリンクと、最後の写真入りバナー */
+.bar .xl{font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap;padding:10px 0;margin-left:auto}.bar .xl span{border-bottom:1.5px solid var(--xk);padding-bottom:3px}
+.bn{display:grid;grid-template-columns:44% minmax(0,1fr);max-width:620px;min-height:200px;margin:0 auto;background:var(--xt);color:var(--ink);text-decoration:none;border-radius:56px 24px 56px 24px;overflow:hidden;transition:transform .3s}.bn:hover{transform:translateY(-3px)}
+.bn img{width:100%;height:100%;object-fit:cover;border-radius:0 46% 40% 0/0 52% 48% 0}
+.bn>span{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px 12px}.bn .en{font-weight:400;font-size:38px;line-height:1.3;margin:0;color:var(--xc)}.bn b{font:500 clamp(19px,2vw,23px)/1.6 "Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;letter-spacing:.04em;margin:2px 0 10px}.bn u{text-decoration:none;font-size:15px;font-weight:700;border-bottom:1.5px solid var(--xk);padding:0 2px 2px}
+.xb{--xt:#e7ebee;--xc:#647689;--xk:#a9b6c2}.xh{--xt:#eaece2;--xc:#6c775c;--xk:#b4bda5}
+.bar .brand{width:auto}.bar nav a{white-space:nowrap}.other{padding-bottom:0!important}
+@media(max-width:900px){.bar{flex-wrap:wrap;gap:4px 16px}.bar nav{width:100%;justify-content:space-between;gap:8px}}
+@media(max-width:700px){.bn{min-height:160px;grid-template-columns:42% minmax(0,1fr)}.bn .en{font-size:34px}.bn b{font-size:min(19px,4.9vw);letter-spacing:.01em}}
 @keyframes turn{to{rotate:360deg}}
 @keyframes drift{to{translate:10px -16px;rotate:14deg}}
 @keyframes wave{from{scale:1 .78}to{scale:1 1.12}}
@@ -231,7 +240,7 @@ body:has(.hold input:checked) :is(.deco img,.spot,.edge,.btn){animation-play-sta
  <div class="deco"><img class="d1" src="wreath-beige.svg" alt=""></div>
  <span class="spot" style="width:290px;height:290px;background:var(--blush);bottom:-90px;left:-120px"></span>
  <div class="in">
- <div class="bar"><a class="brand" href="#top">BOTANICA</a>
+ <div class="bar"><a class="brand" href="#top">BOTANICA</a><a class="xl xh" href="../healthcare/"><span>ヘルスケアコースへ</span> →</a>
  <nav aria-label="ページ内"><a href="#lessons">レッスン詳細</a><a href="#oils">学べる精油</a><a href="#instructor">講師</a><a href="#details">開催概要</a></nav></div>
  <div class="g">
   <div class="ph"><div class="blob"><img src="hand-oil-wide.webp" alt="スポイトで手の甲にオイルを垂らす手元"></div></div>
@@ -369,6 +378,7 @@ body:has(.hold input:checked) :is(.deco img,.spot,.edge,.btn){animation-play-sta
  <a class="btn" data-form="申し込む"></a>
  <p class="d" id="note" hidden style="margin:14px 0 0">お申し込みは随時受付</p></div>
 </div><svg class="edge b" viewBox="0 0 1280 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0-1H1280V26Q1000 74 640 34T0 36z"/></svg></section>
+<section class="aft other"><div class="in"><a class="bn xh" href="../healthcare/"><img src="bath-clear.webp" alt="" loading="lazy"><span><span class="en" lang="en">Health care</span><b>ヘルスケアコース</b><u>詳細を見る →</u></span></a></div></section>
 </main>
 
 <footer><img src="logo.png" alt="BOTANICA">

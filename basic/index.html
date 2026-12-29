@@ -69,9 +69,9 @@ footer{padding:20px max(5vw,20px) 50px;text-align:center;font-size:14px;line-hei
 @media(max-width:700px){.hero{padding-top:18px}.g{grid-template-columns:minmax(0,1fr);gap:26px}.ph{width:92%}.w1{font-size:18px}.ttl{margin-bottom:14px}h1{font-size:min(29px,7.2vw)}}
 @media(max-width:700px){.cards{grid-template-columns:minmax(0,1fr)}.card ul{column-gap:12px}.card li{font-size:clamp(13px,3.85vw,15px);letter-spacing:0}.scs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sn{padding:12px 6px}.sn b{font-size:18px}.sn span{font-size:13.5px;letter-spacing:0}#res{margin-top:22px}.pn.two{grid-template-columns:minmax(0,1fr)}.both dl{grid-template-columns:repeat(2,minmax(0,1fr))}.both dl div:nth-child(3){border-left:0}.both dl div:nth-child(n+3){border-top:1px solid #cddcc6}}
 /* ファーストビューの写真：18秒で3枚を、ふわっと切り替える */
-.ph .blob{position:relative}.ph .blob .s2,.ph .blob .s3{position:absolute;inset:0;opacity:0;animation:s2 18s linear infinite}.ph .blob .s3{animation-name:s3}
-@keyframes s2{0%,25%{opacity:0}33.3%,66.6%{opacity:1}66.7%,100%{opacity:0}}
-@keyframes s3{0%,58.3%{opacity:0}66.6%,91.7%{opacity:1}100%{opacity:0}}
+.ph .blob{position:relative}.ph .blob .s2,.ph .blob .s3{position:absolute;inset:0;opacity:0;animation:s2 6s linear infinite}.ph .blob .s3{animation-name:s3}
+@keyframes s2{0%,23.3%{opacity:0}33.3%,66.6%{opacity:1}66.7%,100%{opacity:0}}
+@keyframes s3{0%,56.6%{opacity:0}66.6%,90%{opacity:1}100%{opacity:0}}
 .ph:has(.hold input:checked) .blob img{animation-play-state:paused}
 .hold{position:absolute;right:4%;bottom:0;width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
 .hold input{appearance:none;-webkit-appearance:none;margin:0;width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid #c5ccb8;cursor:pointer;display:grid;place-items:center}

@@ -133,7 +133,20 @@ body:has(.hold input:checked) :is(.deco img,.spot,.edge,.btn.go){animation-play-
 @keyframes tap{0%,52%,100%{translate:0 0;scale:1;box-shadow:0 14px 24px -16px var(--tone),0 0 0 0 color-mix(in srgb,var(--tone) 45%,transparent)}10%{translate:0 -5px;scale:1.045}20%{translate:0 0;scale:1}29%{translate:0 -2.5px;scale:1.02}38%{translate:0 0;scale:1}51%{box-shadow:0 14px 24px -16px var(--tone),0 0 0 14px transparent}}
 @keyframes shine{0%,12%{transform:translateX(-130%) skewX(-18deg)}48%,100%{transform:translateX(330%) skewX(-18deg)}}
 @keyframes go{0%,44%,100%{translate:0 0}10%,29%{translate:6px 0}20%{translate:0 0}}
-</style></head><body>
+</style><!-- Google アナリティクス（公式サイトのトップページと同じ測定ID） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BZD931Y3FC"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('js',new Date());gtag('config','G-BZD931Y3FC');
+// 「申し込む」と公式LINEが押された数を数える
+document.addEventListener('click',e=>{
+ const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+ const c=location.pathname.includes('/bodycare')?'bodycare':location.pathname.includes('/healthcare')?'healthcare':'top';
+ if(a.host==='forms.gle')gtag('event','apply_'+c,{place:a.closest('.fix')?'fixed':a.closest('.hero')?'first':(a.closest('section')||{}).id||'beginner'});
+ else if(a.host==='page.line.me'||a.host==='lin.ee')gtag('event','line_'+c);
+});
+</script>
+</head><body>
 <main>
 <section class="hero">
  <div class="deco"><img class="d1" src="wreath-beige.svg" alt=""></div>

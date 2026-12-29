@@ -116,6 +116,7 @@ body:has(.hold input:checked) :is(.deco img,.spot,.edge,.btn.go){animation-play-
 @keyframes turn{to{rotate:360deg}}
 @keyframes drift{to{translate:10px -16px;rotate:14deg}}
 @keyframes wave{from{scale:1 .78}to{scale:1 1.12}}
+@media(max-width:640px){.gl a{max-width:16em}}
 /* 詳細ページへのボタン：ぽんと浮いて光が横切り、矢印が進んで、押したくなる合図を出す */
 .card .btn,.res .btn,.bn u{position:relative;overflow:hidden;gap:12px}
 .card .btn,.res .btn{padding:12px 26px;min-height:58px;box-shadow:0 14px 24px -16px var(--tone)}
@@ -215,7 +216,7 @@ body:has(.hold input:checked) :is(.deco img,.spot,.edge,.btn.go){animation-play-
 </div></section>
 
 <section class="both"><div class="in">
- <div class="hd" style="margin:0"><h2>どちらのコースも、はじめての方のための入門講座です。</h2><svg class="wv" viewBox="0 0 150 14" aria-hidden="true"><path d="M2 7q6-9 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0"></path></svg></div>
+ <div class="hd" style="margin:0"><h2><i>どちらのコースも、</i><i>はじめての方のための</i><i>入門講座です。</i></h2><svg class="wv" viewBox="0 0 150 14" aria-hidden="true"><path d="M2 7q6-9 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0"></path></svg></div>
  <dl><div><dt>回数</dt><dd>全3回<small>1回2レッスン(約3時間)</small></dd></div><div><dt>受講料</dt><dd>39,600円<small>1コース・税込</small></dd></div><div><dt>教材・材料費</dt><dd>受講料に含む</dd></div><div><dt>会場</dt><dd>BOTANICA<small>福岡市西区泉2-5-19</small></dd></div></dl>
  <div class="bns">
   <a class="bn body" href="bodycare/"><img src="hand-oil-wide.webp" alt="" loading="lazy"><span><span class="en" lang="en">Body care</span><b>ボディケアコース</b><u>詳細を見る →</u></span></a>

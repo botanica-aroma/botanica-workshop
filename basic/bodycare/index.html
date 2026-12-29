@@ -388,8 +388,8 @@ body:has(.hold input:checked) :is(.deco img,.spot,.edge,.btn){animation-play-sta
  <p class="d" id="note" hidden style="margin:14px 0 0">お申し込みは随時受付</p></div>
 </div><svg class="edge b" viewBox="0 0 1280 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0-1H1280V26Q1000 74 640 34T0 36z"/></svg></section>
 <section class="aft other"><div class="in"><a class="bn xh" href="../healthcare/"><img src="bath-clear.webp" alt="" loading="lazy"><span><span class="en" lang="en">Health care</span><b>ヘルスケアコース</b><u>詳細を見る →</u></span></a></div></section>
-</main>
 <div class="fix"><a class="btn" data-form="申し込む"></a></div>
+</main>
 
 <footer><img src="logo.png" alt="BOTANICA">
 <p>アロマテラピーは医療行為や治療の代わりとなるものではありません。</p>
@@ -419,7 +419,7 @@ body:has(.hold input:checked) :is(.deco img,.spot,.edge,.btn){animation-play-sta
  // 画面下の申込ボタン：最初のボタンを過ぎたら出し、ほかの申込ボタンが見えている間と、最後の申込欄から先では隠す
  const fix=document.querySelector('.fix'), last=document.getElementById('apply');
  if(fix&&last){
-  const btns=[...document.querySelectorAll('main [data-form]')];let w=0;
+  const btns=[...document.querySelectorAll('main section [data-form]')];let w=0;
   const see=()=>{w=0;const h=innerHeight, on=btns[0].getBoundingClientRect().bottom<0&&last.getBoundingClientRect().top>h*.8&&!btns.some(b=>{const r=b.getBoundingClientRect();return r.bottom>0&&r.top<h-20});fix.classList.toggle('on',on)};
   const ask=()=>{if(!w)w=requestAnimationFrame(see)};
   addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);see();

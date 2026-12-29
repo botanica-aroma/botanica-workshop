@@ -423,28 +423,38 @@ body:has(.hold input:checked) :is(.deco img,.spot,.edge,.btn){animation-play-sta
 }
 </script>
 <script data-own>
-// スクロールに合わせて、見出しや写真をふわっと出す。ページの中身や class は書き換えない（「文字を編集」の保存に影響しない）。
+// スクロールに合わせた、さりげない動き。見出し・一覧・表は1つずつ順番に、写真はゆっくり落ち着くように出る。
+// ページの中身や class は書き換えない（「文字を編集」の保存に影響しない）。
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window&&Element.prototype.animate){
- const OPEN='.in,.about,.about>div:not(.blob),.cards,ol.flow,.op,.sns,.oil', list=[], plays=new Map();
+ const OPEN='.in,.scs,.hd,.about,.about>div:not(.blob),.cards,.bns,ol.flow,.op,.op ul,.sns,.oil,.oil>div,.oil ul,.worry,.worry ul,.learn,.learn ol,.lh,.take,.take>div:not(.blob),.who,.who>div,.bio,.info,.info dl,.faq,.ap', list=[], plays=new Map();
  const walk=e=>e.matches(OPEN)?[...e.children].forEach(walk):list.push(e);
  document.querySelectorAll('main>section:not(.hero)>.in').forEach(walk);
- const ease='cubic-bezier(.22,.7,.3,1)';
+ const ease='cubic-bezier(.2,.7,.25,1)';
  const io=new IntersectionObserver(es=>{
   let n=0;
   es.forEach(({target:t,isIntersecting:on,boundingClientRect:r})=>{
    if(!on&&r.top>0)return;
    io.unobserve(t);
-   const d=on?Math.min(n++,4)*110:0;
+   const d=on?Math.min(n++,7)*95:0;
    plays.get(t).forEach(a=>on?setTimeout(()=>a.play(),d):a.finish());
   });
- },{rootMargin:'0px 0px -9% 0px'});
+ },{rootMargin:'0px 0px -10% 0px'});
  list.forEach(e=>{
   if(e.getBoundingClientRect().top<innerHeight)return;       // 最初から見えているものは動かさない
-  const photo=e.matches('.blob');
-  const a=[e.animate([{opacity:0,translate:photo?'0 14px':'0 24px',scale:photo?'.95':'1'},{}],{duration:photo?1300:1000,easing:ease,fill:'backwards'})];
-  e.querySelectorAll('.wv path').forEach(p=>a.push(p.animate([{strokeDasharray:'190 190',strokeDashoffset:190},{strokeDasharray:'190 190',strokeDashoffset:0}],{duration:1500,delay:350,easing:'ease-in-out',fill:'backwards'})));
+  const photo=e.matches('.blob'), card=e.matches('.gift,.bn,.ac,.card,.sns a');
+  const a=[e.animate([{opacity:0,translate:photo?'0 20px':'0 34px',scale:photo?'.93':card?'.965':'1'},{}],{duration:photo?1500:1100,easing:ease,fill:'backwards'})];
+  if(photo)e.querySelectorAll('img').forEach(i=>a.push(i.animate([{transform:'scale(1.16)'},{transform:'none'}],{duration:2200,easing:ease,fill:'backwards'})));
+  (e.matches('.wv')?[e]:[]).concat(...e.querySelectorAll('.wv')).forEach(w=>w.querySelectorAll('path').forEach(p=>a.push(p.animate([{strokeDasharray:'190 190',strokeDashoffset:190},{strokeDasharray:'190 190',strokeDashoffset:0}],{duration:1600,delay:250,easing:'ease-in-out',fill:'backwards'}))));
   a.forEach(x=>x.pause());plays.set(e,a);io.observe(e);
  });
+ // 写真が、スクロールに合わせて枠の中でほんの少しずれる
+ const slides=[...document.querySelectorAll('main .in .blob>img:only-child')].map(i=>{
+  const a=i.animate([{translate:'0 -4%',scale:'1.1'},{translate:'0 4%',scale:'1.1'}],{duration:1000,fill:'both'});a.pause();return[i.parentElement,a];
+ });
+ let wait=0;
+ const slide=()=>{wait=0;const h=innerHeight;slides.map(([b,a])=>[b.getBoundingClientRect(),a]).forEach(([r,a])=>{if(r.bottom>-80&&r.top<h+80)a.currentTime=1000*Math.min(1,Math.max(0,(h-r.top)/(h+r.height)))})};
+ const ask=()=>{if(!wait)wait=requestAnimationFrame(slide)};
+ addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);slide();
  addEventListener('beforeprint',()=>plays.forEach(a=>a.forEach(x=>x.finish())));
 }
 </script>

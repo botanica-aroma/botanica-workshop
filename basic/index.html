@@ -116,6 +116,22 @@ body:has(.hold input:checked) :is(.deco img,.spot,.edge,.btn.go){animation-play-
 @keyframes turn{to{rotate:360deg}}
 @keyframes drift{to{translate:10px -16px;rotate:14deg}}
 @keyframes wave{from{scale:1 .78}to{scale:1 1.12}}
+/* 詳細ページへのボタン：ぽんと浮いて光が横切り、矢印が進んで、押したくなる合図を出す */
+.card .btn,.res .btn,.bn u{position:relative;overflow:hidden;gap:12px}
+.card .btn,.res .btn{padding:12px 26px;min-height:58px;box-shadow:0 14px 24px -16px var(--tone)}
+.bn u{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 20px;border:0;border-radius:99px;background:var(--tone);color:#fff}
+.card .btn::after,.res .btn::after{content:"";flex:none;width:9px;height:9px;border:solid #fff;border-width:2.5px 2.5px 0 0;border-radius:1px;rotate:45deg}
+.card .btn::before,.res .btn::before,.bn u::before{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:34%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-130%) skewX(-18deg);pointer-events:none}
+.card .btn:active,.res .btn:active,.bn:active{transform:scale(.96)}
+@media(prefers-reduced-motion:no-preference){
+.card .btn,.res .btn,.bn u{animation:tap 3.2s ease-in-out infinite}
+.card .btn::before,.res .btn::before,.bn u::before{animation:shine 3.2s ease-in-out infinite}
+.card .btn::after,.res .btn::after{animation:go 3.2s ease-in-out infinite}
+:is(.card,.res,.bn).health :is(.btn,u),:is(.card,.res,.bn).health :is(.btn,u)::before,:is(.card,.res,.bn).health .btn::after{animation-delay:.5s}
+}
+@keyframes tap{0%,52%,100%{translate:0 0;scale:1;box-shadow:0 14px 24px -16px var(--tone),0 0 0 0 color-mix(in srgb,var(--tone) 45%,transparent)}10%{translate:0 -5px;scale:1.045}20%{translate:0 0;scale:1}29%{translate:0 -2.5px;scale:1.02}38%{translate:0 0;scale:1}51%{box-shadow:0 14px 24px -16px var(--tone),0 0 0 14px transparent}}
+@keyframes shine{0%,12%{transform:translateX(-130%) skewX(-18deg)}48%,100%{transform:translateX(330%) skewX(-18deg)}}
+@keyframes go{0%,44%,100%{translate:0 0}10%,29%{translate:6px 0}20%{translate:0 0}}
 </style></head><body>
 <main>
 <section class="hero">
